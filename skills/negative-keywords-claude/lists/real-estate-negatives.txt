@@ -1,0 +1,114 @@
+# Real Estate Negative Keywords (80 terms)
+# Covers: agent career seekers, rental vs sale mismatch, foreclosure,
+# Zillow/portal lookers, exam/licensing, neighborhood research.
+#
+# Real Estate Career Seekers
+real estate license
+real estate exam
+real estate course
+how to become agent
+real estate agent salary
+realtor salary
+broker salary
+real estate school
+real estate training
+real estate certification
+real estate career
+real estate jobs
+# Portal/Listing Sites (if you're an agent)
+zillow
+redfin
+realtor.com
+trulia
+homes.com
+movoto
+estately
+# Rental (if you sell, not rent)
+rent
+rental
+apartment
+for rent
+lease
+tenant
+landlord
+renter
+section 8
+housing authority
+public housing
+hud
+subsidized housing
+affordable housing
+low income housing
+# Foreclosure/Distressed (unless you specialize)
+foreclosure
+foreclosures
+bank owned
+reo
+short sale
+auction
+tax sale
+tax lien
+sheriff sale
+distressed property
+fixer upper
+# DIY/Research
+how to sell your home
+sell by owner
+fsbo
+for sale by owner
+how to buy
+first time buyer guide
+home buying tips
+home selling tips
+real estate investing course
+# Neighborhood/Area Research
+crime rate
+school ratings
+school district
+demographics
+population
+cost of living
+weather
+climate
+# Mortgage/Finance (if you're not a lender)
+mortgage rates
+mortgage calculator
+refinance
+home equity
+heloc
+fha loan
+va loan
+usda loan
+down payment assistance
+interest rate
+# Home Improvement (wrong intent)
+home repair
+home renovation
+remodel
+contractor
+handyman
+landscaping
+interior design
+paint colors
+flooring
+roofing
+# Legal/Regulatory
+zoning
+building permit
+property tax
+tax assessment
+hoa rules
+homeowner association
+easement
+title search
+deed
+# Other Irrelevant
+tiny house
+mobile home
+manufactured home
+rv park
+campground
+timeshare
+vacation rental
+airbnb
+vrbo

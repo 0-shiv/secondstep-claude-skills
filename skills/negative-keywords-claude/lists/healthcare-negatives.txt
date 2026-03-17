@@ -1,0 +1,99 @@
+# Healthcare Negative Keywords (80 terms)
+# Covers: medical school/careers, home remedies, symptom lookup,
+# medical research, insurance info, government programs, veterinary.
+#
+# Medical School/Career
+medical school
+nursing school
+nursing jobs
+nurse salary
+doctor salary
+physician salary
+medical assistant jobs
+medical residency
+medical internship
+healthcare jobs
+hospital jobs
+cna training
+cna certification
+lpn program
+rn program
+medical degree
+pre med
+mcat
+usmle
+# Home Remedies/Self-Treatment
+home remedy
+home remedies
+natural remedy
+natural cure
+herbal treatment
+essential oils
+holistic
+homeopathic
+folk remedy
+how to treat at home
+self care
+self treatment
+over the counter
+# Symptom Lookup (not appointment intent)
+symptoms of
+signs of
+causes of
+is it normal
+what causes
+why does
+am i pregnant
+do i have
+diagnosis
+self diagnosis
+webmd
+mayoclinic
+healthline
+# Medical Research/Academic
+medical research
+clinical trial
+medical journal
+pubmed
+nih
+cdc
+who
+medical case study
+medical terminology
+anatomy
+pathology
+pharmacology
+# Insurance/Government Programs
+medicaid
+medicare
+tricare
+va hospital
+veterans health
+chip
+affordable care act
+obamacare
+health insurance marketplace
+cobra insurance
+# Veterinary (unless you are a vet)
+veterinary
+veterinarian
+vet clinic
+animal hospital
+pet health
+for dogs
+for cats
+for pets
+canine
+feline
+equine
+# Other Irrelevant
+medical malpractice
+hospital reviews
+patient complaints
+medical records request
+hipaa
+medical billing codes
+icd 10
+cpt code
+medical transcription
+medical coding jobs

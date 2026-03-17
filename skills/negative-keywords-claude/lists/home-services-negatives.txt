@@ -1,0 +1,113 @@
+# Home Services Negative Keywords (80 terms)
+# Covers: DIY tutorials, tool/supply shopping, career seekers,
+# licensing/certification, competitor reviews, insurance, warranty.
+#
+# DIY Tutorials
+how to
+diy
+do it yourself
+tutorial
+step by step
+instructions
+guide
+tips
+video
+youtube
+# Tool/Supply Shopping
+tools needed
+supplies
+materials
+parts
+where to buy
+home depot
+lowes
+menards
+ace hardware
+harbor freight
+# Career/Job Seekers
+plumber salary
+electrician salary
+hvac salary
+contractor salary
+apprentice
+apprenticeship
+trade school
+journeyman
+plumber jobs
+electrician jobs
+hvac jobs
+contractor jobs
+handyman jobs
+technician jobs
+# Licensing/Certification
+contractor license
+plumbing license
+electrical license
+hvac certification
+building code
+permits
+bonded
+insured
+license lookup
+license verification
+# Insurance/Warranty
+home warranty
+insurance claim
+home insurance
+filing a claim
+warranty coverage
+extended warranty
+# Competitor Reviews/Complaints
+reviews
+yelp
+angi
+angie's list
+homeadvisor
+thumbtack
+nextdoor
+bbb
+better business bureau
+complaint
+ripoff
+scam
+# Informational/Research
+what is
+definition
+meaning
+how does it work
+types of
+difference between
+history of
+# Cost/Pricing Research Only
+average cost
+cost to
+how much does
+price range
+estimate calculator
+cost calculator
+pricing guide
+# Rental Equipment
+tool rental
+equipment rental
+rent a
+for rent
+# Franchise/Business
+franchise
+start a business
+how to start
+business plan
+business license
+# Other Irrelevant
+used
+for sale
+free
+volunteer
+donation
+class
+course
+training
+school
+college
+university
+near me jobs
+careers near me

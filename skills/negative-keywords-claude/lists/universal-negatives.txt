@@ -1,0 +1,72 @@
+# Universal Negative Keywords — Apply to ALL Industries
+# These terms waste money in virtually every Google Ads account.
+# Format: one keyword per line. Add as broad match negatives unless noted.
+#
+# Job/Career Terms
+job
+jobs
+career
+careers
+salary
+salaries
+hiring
+employment
+resume
+interview
+internship
+intern
+glassdoor
+indeed
+linkedin
+vacancy
+recruit
+recruitment
+# Free/Piracy Terms
+free
+torrent
+torrents
+crack
+cracked
+pirate
+pirated
+bootleg
+warez
+download free
+# Academic/Research Terms
+essay
+thesis
+dissertation
+research paper
+wikipedia
+wiki
+scholarly
+academic
+# Complaint/Scam Terms
+scam
+fraud
+lawsuit
+complaint
+ripoff
+rip off
+bbb
+better business bureau
+class action
+# Information-Only Terms
+definition
+meaning
+history of
+origin of
+what does mean
+# Government/Regulatory
+government
+.gov
+federal program
+state program
+# Other Universal Waste
+meme
+memes
+funny
+joke
+jokes
+gif
+youtube

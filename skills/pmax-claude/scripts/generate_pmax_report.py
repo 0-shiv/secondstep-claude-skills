@@ -1,0 +1,655 @@
+#!/usr/bin/env python3
+"""
+PMax Report Generator — Generates comprehensive PMax audit reports.
+
+Aggregates scores from all audit dimensions into a formatted report
+with executive summary, dimensional breakdown, and prioritized action plan.
+
+Usage:
+    python generate_pmax_report.py --scores scores.json --output report.md
+    python generate_pmax_report.py --interactive
+    python generate_pmax_report.py --scores scores.json --format html --output report.html
+
+Author: Shivendra Rawat (@0-shiv) | Second Step
+"""
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Optional
+
+
+# Dimension weights for composite score
+DIMENSION_WEIGHTS = {
+    "asset_completeness": 0.25,
+    "asset_performance": 0.20,
+    "audience_signals": 0.20,
+    "url_config": 0.10,
+    "cannibalization_risk": 0.15,
+    "budget_efficiency": 0.10,
+}
+
+DIMENSION_LABELS = {
+    "asset_completeness": "Asset Completeness",
+    "asset_performance": "Asset Performance",
+    "audience_signals": "Audience Signal Quality",
+    "url_config": "URL & Search Config",
+    "cannibalization_risk": "Cannibalization Risk",
+    "budget_efficiency": "Budget Efficiency",
+}
+
+
+@dataclass
+class DimensionScore:
+    """Score for a single audit dimension."""
+    name: str
+    score: float
+    weight: float
+    label: str = ""
+    rating: str = ""
+    issues: list = field(default_factory=list)
+    warnings: list = field(default_factory=list)
+    opportunities: list = field(default_factory=list)
+    actions: list = field(default_factory=list)
+
+
+@dataclass
+class PMaxReport:
+    """Complete PMax audit report."""
+    account_name: str = ""
+    campaign_name: str = ""
+    audit_date: str = ""
+    dimensions: list = field(default_factory=list)
+    composite_score: float = 0.0
+    rating: str = ""
+    executive_summary: str = ""
+    all_issues: list = field(default_factory=list)
+    all_warnings: list = field(default_factory=list)
+    all_actions: list = field(default_factory=list)
+
+
+def get_rating(score: float) -> str:
+    """Get letter rating from score."""
+    if score >= 90:
+        return "Excellent"
+    elif score >= 75:
+        return "Good"
+    elif score >= 60:
+        return "Fair"
+    elif score >= 40:
+        return "Poor"
+    else:
+        return "Critical"
+
+
+def get_grade(score: float) -> str:
+    """Get letter grade from score."""
+    if score >= 93:
+        return "A"
+    elif score >= 85:
+        return "B+"
+    elif score >= 75:
+        return "B"
+    elif score >= 65:
+        return "C+"
+    elif score >= 55:
+        return "C"
+    elif score >= 45:
+        return "D"
+    else:
+        return "F"
+
+
+def calculate_composite_score(dimensions: list[DimensionScore]) -> float:
+    """Calculate weighted composite score."""
+    weighted_sum = sum(d.score * d.weight for d in dimensions)
+    return round(weighted_sum, 1)
+
+
+def generate_executive_summary(report: PMaxReport) -> str:
+    """Generate executive summary text."""
+    # Find most critical dimension
+    critical_dims = sorted(report.dimensions, key=lambda d: d.score)
+    worst = critical_dims[0] if critical_dims else None
+    best = critical_dims[-1] if critical_dims else None
+
+    # Count issues by severity
+    critical_count = len(report.all_issues)
+    warning_count = len(report.all_warnings)
+
+    summary = (
+        f"Your Performance Max campaign scored {report.composite_score}/100 "
+        f"({report.rating}). "
+    )
+
+    if worst and worst.score < 50:
+        summary += (
+            f"The most critical area is {worst.label} (score: {worst.score}/100), "
+            f"which requires immediate attention. "
+        )
+    elif worst:
+        summary += (
+            f"The area with most room for improvement is {worst.label} "
+            f"(score: {worst.score}/100). "
+        )
+
+    if critical_count > 0:
+        summary += f"The audit identified {critical_count} critical issue(s) "
+        if warning_count > 0:
+            summary += f"and {warning_count} warning(s). "
+        else:
+            summary += ". "
+
+    if best and best.score >= 75:
+        summary += (
+            f"Your strongest dimension is {best.label} ({best.score}/100). "
+        )
+
+    if report.all_actions:
+        summary += f"The top priority action is: {report.all_actions[0]}."
+
+    return summary
+
+
+def build_progress_bar(score: float, width: int = 20) -> str:
+    """Build a text-based progress bar."""
+    filled = int(score / 100 * width)
+    empty = width - filled
+    return "[" + "#" * filled + "." * empty + "]"
+
+
+def generate_markdown_report(report: PMaxReport) -> str:
+    """Generate markdown-formatted report."""
+    lines = []
+
+    # Header
+    lines.append("# PMax Audit Report")
+    lines.append("")
+    lines.append(f"**Account**: {report.account_name or 'N/A'}")
+    lines.append(f"**Campaign**: {report.campaign_name or 'N/A'}")
+    lines.append(f"**Date**: {report.audit_date}")
+    lines.append(f"**Generated by**: pmax-claude v1.0.0")
+    lines.append("")
+
+    # Executive Summary
+    lines.append("## Executive Summary")
+    lines.append("")
+    lines.append(report.executive_summary)
+    lines.append("")
+
+    # Health Score Dashboard
+    lines.append("## PMax Health Score")
+    lines.append("")
+    lines.append(f"### Overall: {report.composite_score}/100 — {report.rating}")
+    lines.append("")
+    lines.append("| Dimension | Score | Weight | Grade | Bar |")
+    lines.append("|---|---|---|---|---|")
+
+    for dim in report.dimensions:
+        bar = build_progress_bar(dim.score, 15)
+        grade = get_grade(dim.score)
+        weight_pct = int(dim.weight * 100)
+        lines.append(
+            f"| {dim.label} | {dim.score}/100 | {weight_pct}% | {grade} | `{bar}` |"
+        )
+
+    lines.append("")
+
+    # Dimension Deep Dives
+    lines.append("## Dimensional Analysis")
+    lines.append("")
+
+    for dim in sorted(report.dimensions, key=lambda d: d.score):
+        grade = get_grade(dim.score)
+        rating = get_rating(dim.score)
+        lines.append(f"### {dim.label}: {dim.score}/100 ({rating}, Grade {grade})")
+        lines.append("")
+
+        if dim.issues:
+            lines.append("**Critical Issues:**")
+            for issue in dim.issues:
+                lines.append(f"- :red_circle: {issue}")
+            lines.append("")
+
+        if dim.warnings:
+            lines.append("**Warnings:**")
+            for warning in dim.warnings:
+                lines.append(f"- :yellow_circle: {warning}")
+            lines.append("")
+
+        if dim.opportunities:
+            lines.append("**Opportunities:**")
+            for opp in dim.opportunities:
+                lines.append(f"- :green_circle: {opp}")
+            lines.append("")
+
+        if dim.actions:
+            lines.append("**Recommended Actions:**")
+            for i, action in enumerate(dim.actions, 1):
+                lines.append(f"{i}. {action}")
+            lines.append("")
+
+        lines.append("---")
+        lines.append("")
+
+    # Prioritized Action Plan
+    lines.append("## Prioritized Action Plan")
+    lines.append("")
+
+    # Group by priority
+    immediate = []
+    short_term = []
+    ongoing = []
+
+    for dim in report.dimensions:
+        if dim.score < 40:
+            immediate.extend(dim.actions)
+        elif dim.score < 70:
+            short_term.extend(dim.actions)
+        else:
+            ongoing.extend(dim.actions)
+
+    if immediate:
+        lines.append("### Priority 1 — Immediate (This Week)")
+        lines.append("")
+        for action in immediate:
+            lines.append(f"- [ ] {action}")
+        lines.append("")
+
+    if short_term:
+        lines.append("### Priority 2 — Short-Term (This Month)")
+        lines.append("")
+        for action in short_term:
+            lines.append(f"- [ ] {action}")
+        lines.append("")
+
+    if ongoing:
+        lines.append("### Priority 3 — Ongoing (Monthly)")
+        lines.append("")
+        for action in ongoing:
+            lines.append(f"- [ ] {action}")
+        lines.append("")
+
+    # Monitoring Plan
+    lines.append("## Monitoring Plan")
+    lines.append("")
+    lines.append("| Metric | Frequency | Alert Threshold |")
+    lines.append("|---|---|---|")
+    lines.append("| PMax Health Score | Monthly | Drop >10 points |")
+    lines.append("| Asset performance ratings | Bi-weekly | >30% Low-rated |")
+    lines.append("| Branded Search impression share | Weekly | >10% decline |")
+    lines.append("| PMax CPA vs Search CPA | Weekly | PMax >20% higher |")
+    lines.append("| Feed disapprovals | Daily | Any increase |")
+    lines.append("| Conversion volume | Daily | >25% decline |")
+    lines.append("")
+
+    # Footer
+    lines.append("---")
+    lines.append("")
+    lines.append(
+        "*Report generated by [pmax-claude](https://github.com/0-shiv/pmax-claude) "
+        "| Second Step*"
+    )
+
+    return "\n".join(lines)
+
+
+def generate_html_report(report: PMaxReport) -> str:
+    """Generate HTML-formatted report with styling."""
+    md_content = generate_markdown_report(report)
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMax Audit Report — {report.account_name}</title>
+    <style>
+        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        body {{
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1b1b1b;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 40px;
+        }}
+        .container {{ max-width: 900px; margin: 0 auto; }}
+        h1 {{
+            color: #E87811;
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            border-bottom: 3px solid #E87811;
+            padding-bottom: 12px;
+        }}
+        h2 {{
+            color: #E87811;
+            font-size: 1.5em;
+            margin-top: 32px;
+            margin-bottom: 16px;
+        }}
+        h3 {{
+            color: #ffffff;
+            font-size: 1.2em;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }}
+        .meta {{ color: #888; font-size: 0.9em; margin-bottom: 24px; }}
+        .score-card {{
+            background: #2a2a2a;
+            border: 2px solid #E87811;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            text-align: center;
+        }}
+        .score-card .score {{
+            font-size: 4em;
+            font-weight: 900;
+            color: #E87811;
+        }}
+        .score-card .rating {{
+            font-size: 1.5em;
+            color: #ffffff;
+            margin-top: 8px;
+        }}
+        table {{
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }}
+        th {{
+            background: #333;
+            color: #E87811;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }}
+        td {{
+            padding: 8px 12px;
+            border-bottom: 1px solid #333;
+        }}
+        .critical {{ color: #ff4444; }}
+        .warning {{ color: #ffaa00; }}
+        .good {{ color: #44ff44; }}
+        .action-item {{
+            background: #2a2a2a;
+            border-left: 4px solid #E87811;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 0 8px 8px 0;
+        }}
+        .summary {{
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 1.05em;
+        }}
+        .progress-bar {{
+            background: #333;
+            border-radius: 4px;
+            height: 20px;
+            overflow: hidden;
+            margin: 4px 0;
+        }}
+        .progress-fill {{
+            height: 100%;
+            background: #E87811;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }}
+        .footer {{
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #333;
+            color: #666;
+            text-align: center;
+            font-size: 0.85em;
+        }}
+        .footer a {{ color: #E87811; text-decoration: none; }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PMax Audit Report</h1>
+        <div class="meta">
+            Account: {report.account_name or 'N/A'} |
+            Campaign: {report.campaign_name or 'N/A'} |
+            Date: {report.audit_date}
+        </div>
+
+        <div class="score-card">
+            <div class="score">{report.composite_score}</div>
+            <div class="rating">{report.rating}</div>
+        </div>
+
+        <h2>Executive Summary</h2>
+        <div class="summary">{report.executive_summary}</div>
+
+        <h2>Dimensional Scores</h2>
+        <table>
+            <tr>
+                <th>Dimension</th>
+                <th>Score</th>
+                <th>Weight</th>
+                <th>Grade</th>
+                <th>Progress</th>
+            </tr>"""
+
+    for dim in report.dimensions:
+        grade = get_grade(dim.score)
+        weight_pct = int(dim.weight * 100)
+        color_class = "good" if dim.score >= 70 else ("warning" if dim.score >= 50 else "critical")
+        html += f"""
+            <tr>
+                <td>{dim.label}</td>
+                <td class="{color_class}">{dim.score}/100</td>
+                <td>{weight_pct}%</td>
+                <td>{grade}</td>
+                <td>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {dim.score}%"></div>
+                    </div>
+                </td>
+            </tr>"""
+
+    html += """
+        </table>
+
+        <h2>Findings</h2>"""
+
+    for dim in sorted(report.dimensions, key=lambda d: d.score):
+        rating = get_rating(dim.score)
+        html += f"""
+        <h3>{dim.label}: {dim.score}/100 ({rating})</h3>"""
+        if dim.issues:
+            for issue in dim.issues:
+                html += f'<div class="action-item"><span class="critical">[CRITICAL]</span> {issue}</div>'
+        if dim.warnings:
+            for warning in dim.warnings:
+                html += f'<div class="action-item"><span class="warning">[WARNING]</span> {warning}</div>'
+        if dim.actions:
+            html += "<p><strong>Actions:</strong></p>"
+            for action in dim.actions:
+                html += f'<div class="action-item">{action}</div>'
+
+    html += f"""
+
+        <div class="footer">
+            Generated by <a href="https://github.com/0-shiv/pmax-claude">pmax-claude</a> v1.0.0 |
+            <a href="https://getsecondstep.com">Second Step</a>
+        </div>
+    </div>
+</body>
+</html>"""
+
+    return html
+
+
+def load_scores(filepath: str) -> dict:
+    """Load dimension scores from JSON file."""
+    with open(filepath, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def interactive_mode() -> PMaxReport:
+    """Collect scores interactively."""
+    print("\n  PMax Report Generator — Interactive Mode")
+    print("  " + "=" * 45)
+
+    account = input("\n  Account name: ").strip() or "Unknown Account"
+    campaign = input("  Campaign name: ").strip() or "PMax Campaign"
+
+    print("\n  Enter scores for each dimension (0-100):\n")
+
+    dimensions = []
+    for key, weight in DIMENSION_WEIGHTS.items():
+        label = DIMENSION_LABELS[key]
+        try:
+            score = float(input(f"    {label} ({int(weight*100)}% weight): ") or "50")
+        except ValueError:
+            score = 50.0
+
+        score = max(0, min(100, score))
+
+        dim = DimensionScore(
+            name=key,
+            score=score,
+            weight=weight,
+            label=label,
+            rating=get_rating(score),
+        )
+
+        # Collect issues for low-scoring dimensions
+        if score < 60:
+            issue = input(f"      Top issue for {label}: ").strip()
+            if issue:
+                dim.issues.append(issue)
+            action = input(f"      Top action for {label}: ").strip()
+            if action:
+                dim.actions.append(action)
+
+        dimensions.append(dim)
+
+    report = PMaxReport(
+        account_name=account,
+        campaign_name=campaign,
+        audit_date=datetime.now().strftime("%Y-%m-%d"),
+        dimensions=dimensions,
+    )
+
+    report.composite_score = calculate_composite_score(dimensions)
+    report.rating = get_rating(report.composite_score)
+
+    # Aggregate issues and actions
+    for dim in dimensions:
+        report.all_issues.extend(dim.issues)
+        report.all_warnings.extend(dim.warnings)
+        report.all_actions.extend(dim.actions)
+
+    report.executive_summary = generate_executive_summary(report)
+
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="PMax Report Generator — Generate comprehensive PMax audit reports"
+    )
+    parser.add_argument("--scores", "-s", help="Scores JSON file path")
+    parser.add_argument("--format", "-f", choices=["markdown", "html", "json"],
+                        default="markdown", help="Output format (default: markdown)")
+    parser.add_argument("--output", "-o", help="Output file path")
+    parser.add_argument("--interactive", action="store_true",
+                        help="Run in interactive mode")
+    parser.add_argument("--account", help="Account name")
+    parser.add_argument("--campaign", help="Campaign name")
+
+    args = parser.parse_args()
+
+    if args.interactive:
+        report = interactive_mode()
+    elif args.scores:
+        data = load_scores(args.scores)
+
+        dimensions = []
+        scores_data = data.get("dimensions", data)
+
+        for key, weight in DIMENSION_WEIGHTS.items():
+            dim_data = scores_data.get(key, {})
+            score = dim_data.get("score", 50) if isinstance(dim_data, dict) else float(dim_data)
+
+            dim = DimensionScore(
+                name=key,
+                score=score,
+                weight=weight,
+                label=DIMENSION_LABELS[key],
+                rating=get_rating(score),
+                issues=dim_data.get("issues", []) if isinstance(dim_data, dict) else [],
+                warnings=dim_data.get("warnings", []) if isinstance(dim_data, dict) else [],
+                opportunities=dim_data.get("opportunities", []) if isinstance(dim_data, dict) else [],
+                actions=dim_data.get("actions", []) if isinstance(dim_data, dict) else [],
+            )
+            dimensions.append(dim)
+
+        report = PMaxReport(
+            account_name=args.account or data.get("account_name", ""),
+            campaign_name=args.campaign or data.get("campaign_name", ""),
+            audit_date=datetime.now().strftime("%Y-%m-%d"),
+            dimensions=dimensions,
+        )
+
+        report.composite_score = calculate_composite_score(dimensions)
+        report.rating = get_rating(report.composite_score)
+
+        for dim in dimensions:
+            report.all_issues.extend(dim.issues)
+            report.all_warnings.extend(dim.warnings)
+            report.all_actions.extend(dim.actions)
+
+        report.executive_summary = generate_executive_summary(report)
+    else:
+        parser.print_help()
+        sys.exit(1)
+
+    # Generate output
+    if args.format == "html":
+        output = generate_html_report(report)
+    elif args.format == "json":
+        output = json.dumps({
+            "account": report.account_name,
+            "campaign": report.campaign_name,
+            "date": report.audit_date,
+            "composite_score": report.composite_score,
+            "rating": report.rating,
+            "executive_summary": report.executive_summary,
+            "dimensions": [
+                {
+                    "name": d.name,
+                    "label": d.label,
+                    "score": d.score,
+                    "weight": d.weight,
+                    "rating": d.rating,
+                    "issues": d.issues,
+                    "warnings": d.warnings,
+                    "actions": d.actions,
+                }
+                for d in report.dimensions
+            ],
+        }, indent=2)
+    else:
+        output = generate_markdown_report(report)
+
+    # Write output
+    if args.output:
+        with open(args.output, "w", encoding="utf-8") as f:
+            f.write(output)
+        print(f"\n  Report saved to: {args.output}")
+    else:
+        print(output)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,119 @@
+# SaaS / Software Negative Keywords (80 terms)
+# Covers: open source alternatives, free/freemium seekers, developer jobs,
+# tutorial seekers, piracy, API docs, student/academic.
+#
+# Open Source / Free Alternatives
+open source
+opensource
+free alternative
+free software
+freeware
+free version
+free plan
+free tier
+community edition
+self hosted
+self host
+# Developer/Tech Job Seekers
+developer jobs
+software engineer salary
+programmer jobs
+devops jobs
+engineering jobs
+tech jobs
+software developer
+coding jobs
+remote developer
+# Tutorial/Course/Learning
+tutorial
+how to use
+how to code
+how to build
+how to create
+course
+online course
+udemy
+coursera
+codecademy
+bootcamp
+certification
+training
+learn
+learning
+for beginners
+beginner guide
+# Piracy/Cracks
+crack
+cracked
+torrent
+keygen
+serial key
+license key free
+patch
+nulled
+pirated
+warez
+activator
+# API/Documentation Lookup
+api documentation
+api reference
+api docs
+github
+stackoverflow
+stack overflow
+documentation
+changelog
+release notes
+# Student/Academic
+student discount
+educational license
+academic license
+university
+college
+school project
+thesis
+research paper
+case study
+# Comparison/Review Only
+reddit
+quora
+forum
+community forum
+comparison chart
+g2
+capterra
+trustpilot
+# Specific Tool Lookups (wrong product)
+excel
+spreadsheet
+google sheets
+word document
+powerpoint
+# Other Irrelevant
+interview questions
+salary range
+glassdoor
+company culture
+employee reviews
+startup jobs
+internship
+intern
+# Integration Lookups (low intent)
+zapier
+integromat
+make.com
+webhook
+connector
+plugin
+extension
+add on
+# Support/Complaint
+cancel subscription
+cancellation
+refund
+downgrade
+complaint
+not working
+bug
+error
+crash

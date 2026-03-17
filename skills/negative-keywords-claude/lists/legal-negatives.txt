@@ -1,0 +1,101 @@
+# Legal Services Negative Keywords (80 terms)
+# Covers: law school/career seekers, pro bono/free legal, DIY legal forms,
+# legal definitions/research, entertainment, government/court info.
+#
+# Law School/Career
+law school
+law degree
+paralegal jobs
+paralegal salary
+legal assistant jobs
+attorney salary
+lawyer salary
+bar exam
+lsat
+law firm jobs
+legal internship
+how to become a lawyer
+how to become an attorney
+juris doctor
+law review
+moot court
+# Free Legal / Pro Bono
+free legal advice
+free consultation
+pro bono
+legal aid
+public defender
+free lawyer
+free attorney
+low cost legal
+sliding scale
+income based
+# DIY Legal Forms/Self-Help
+legal forms
+free legal forms
+legal templates
+do it yourself legal
+how to file
+how to sue
+represent yourself
+self representation
+pro se
+legalzoom
+rocket lawyer
+nolo
+# Legal Definitions/Research
+legal definition
+legal definition of
+case law
+case study
+precedent
+statute of limitations
+legal research
+law review article
+legal journal
+cornell law
+findlaw
+westlaw
+lexisnexis
+# Entertainment
+law and order
+better call saul
+suits tv
+legal drama
+legal movie
+legal thriller
+judge judy
+court tv
+# Government/Court Information
+court records
+court date
+court schedule
+pay ticket
+traffic ticket
+parking ticket
+jury duty
+court forms
+court filing fee
+# Other Irrelevant
+legal secretary
+court reporter
+bail bonds
+bail bondsman
+notary
+notary public
+immigration forms
+passport
+visa application
+legal translator
+legal transcription
+# Scam/Complaint About Lawyers
+lawyer scam
+attorney complaint
+bar complaint
+malpractice
+disbarred
+# Academic
+law essay
+law thesis
+law dissertation
+legal studies

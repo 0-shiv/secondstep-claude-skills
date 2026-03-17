@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Icon?
+.Spotlight-V100
+.Trashes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+venv/
+env/
+.venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# Feed files (user data — do not commit)
+feed/*.csv
+feed/*.tsv
+feed/*.xml
+feed/*.xlsx
+
+# Analysis output
+*.report.txt
+scores_*.csv
+
+# Logs
+*.log

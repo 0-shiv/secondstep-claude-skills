@@ -1,0 +1,130 @@
+# E-Commerce Negative Keywords (100 terms)
+# Covers: DIY/craft, wholesale mismatches, coupon hunters, job seekers,
+# review-only intent, return/refund seekers, unrelated product categories.
+#
+# DIY/Craft/Homemade
+diy
+homemade
+handmade
+how to make
+how to build
+how to sew
+how to knit
+pattern free
+craft
+crafts
+tutorial
+instructions
+blueprint
+# Wholesale/Bulk (unless you sell wholesale)
+wholesale
+bulk order
+distributor
+manufacturer
+supplier
+factory direct
+dropship
+dropshipping
+alibaba
+aliexpress
+# Coupon/Deal Hunters (low-value traffic)
+coupon code
+promo code
+discount code
+voucher
+cashback
+groupon
+deal of the day
+clearance
+liquidation
+overstock
+# Job/Career
+retail jobs
+warehouse jobs
+ecommerce jobs
+store manager
+sales associate
+customer service jobs
+# Returns/Refunds/Complaints
+refund policy
+return policy
+how to return
+cancel order
+track order
+order status
+complaint
+defective
+broken
+damaged
+recall
+class action
+lawsuit
+# Free/Cheap
+free shipping code
+free sample
+free trial
+free stuff
+freebie
+giveaway
+sweepstakes
+contest
+# Review/Research Only
+review
+reviews
+unboxing
+comparison
+vs
+reddit
+forum
+blog
+# Academic/Educational
+case study
+research
+academic
+student discount
+# Repair/Used
+repair
+fix
+used
+refurbished
+secondhand
+second hand
+pre owned
+thrift
+garage sale
+yard sale
+# Competitor-Adjacent
+amazon
+ebay
+walmart
+target
+costco
+# Recipe/Food (for non-food stores)
+recipe
+recipes
+how to cook
+ingredients
+calories
+nutrition facts
+# Unrelated
+rental
+rent
+lease
+hire
+borrow
+# Scam/Fraud
+scam
+fake
+counterfeit
+knockoff
+knock off
+imitation
+replica
+# Informational
+what is
+how does
+meaning of
+definition
+history of
+wiki
+wikipedia

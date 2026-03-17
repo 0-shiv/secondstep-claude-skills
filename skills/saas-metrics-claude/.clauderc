@@ -1,0 +1,40 @@
+{
+  "name": "saas-metrics-claude",
+  "version": "1.0.0",
+  "description": "Every SaaS metric, calculated and benchmarked. MRR, ARR, churn, LTV, CAC, NRR, payback period, magic number & more.",
+  "author": "Shivendra Rawat (@0-shiv)",
+  "license": "MIT",
+  "skills": [
+    "saas",
+    "skills/saas-mrr",
+    "skills/saas-churn",
+    "skills/saas-ltv-cac",
+    "skills/saas-nrr",
+    "skills/saas-cohort",
+    "skills/saas-unit-economics",
+    "skills/saas-benchmarks",
+    "skills/saas-forecast",
+    "skills/saas-report"
+  ],
+  "agents": [
+    "agents/metrics-analyst.md",
+    "agents/benchmark-advisor.md",
+    "agents/forecast-modeler.md"
+  ],
+  "scripts": [
+    "scripts/mrr_calculator.py",
+    "scripts/churn_analyzer.py",
+    "scripts/ltv_cac_calculator.py"
+  ],
+  "commands": {
+    "/saas mrr": "Calculate MRR, ARR, and MRR movements waterfall",
+    "/saas churn": "Analyze customer and revenue churn with benchmarks",
+    "/saas ltv-cac": "Calculate LTV:CAC ratio and payback period",
+    "/saas nrr": "Calculate Net and Gross Revenue Retention",
+    "/saas cohort": "Run cohort analysis with retention curves",
+    "/saas unit-economics": "Calculate unit economics and Rule of 40",
+    "/saas benchmarks": "Compare metrics against stage-specific benchmarks",
+    "/saas forecast": "Build revenue forecasts with scenario modeling",
+    "/saas report": "Generate full SaaS metrics dashboard report"
+  }
+}
